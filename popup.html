@@ -1,0 +1,223 @@
+<!doctype html>
+<!-- Copilot Chat Toolkit popup 3.31.0 -->
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+ :root{--cpw-action-band:linear-gradient(90deg,#171b4d 0%,#3d1e45 45%,#68213d 75%,#a72631 100%)}
+ body{font:13px "Segoe UI","Yu Gothic UI",sans-serif;width:380px;margin:12px;color:#222}
+ h1{font-size:14px;margin:0 0 10px}
+ .build-name{margin:-8px 0 9px;color:#666;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+ h2{font-size:13px;margin:0 0 6px}
+ .tool-heading{font-size:13px;font-weight:600;margin:0 0 8px}
+ .tool-heading-separated{border-top:1px solid #e5e5e5;padding-top:12px;margin-top:14px}
+ label{display:flex;align-items:flex-start;gap:8px;margin:6px 0}
+ label input{margin-top:2px}
+ .row{margin:10px 0}
+ .tabs{display:flex;gap:0;border-bottom:1px solid #ddd;margin-bottom:8px;flex-wrap:nowrap}
+ .tabs button{flex:1 1 auto;min-width:0;white-space:nowrap;border:none;background:none;padding:6px 3px;margin:0;cursor:pointer;font:inherit;font-size:12px;color:#555;border-bottom:2px solid transparent}
+ .tabs button.on{color:#0f6cbd;border-bottom-color:#0f6cbd;font-weight:600}
+ .tabs button .here{font-size:10px;color:#107c41;margin-left:2px}
+ .scope{background:#f5f5f5;border-radius:6px;padding:6px 10px;margin-bottom:8px}
+ fieldset{border:none;padding:0;margin:0}
+ fieldset:disabled{opacity:.5}
+ input[type=range]{width:220px}
+ input[type=text]{width:100%;box-sizing:border-box;padding:4px}
+ small{color:#666}
+ button.b{padding:5px 10px;margin-top:6px}
+ textarea{width:100%;height:120px;box-sizing:border-box;font:11px Consolas,monospace;margin-top:6px}
+ hr{border:none;border-top:1px solid #ddd;margin:12px 0}
+ details summary{cursor:pointer;color:#555}
+ .fs-row{display:flex;gap:14px;flex-wrap:wrap}.fs-row label{margin:4px 0}
+ .presets .b{margin-right:4px}
+ .zippw input[type=password],.zippw input[type=text]{margin:3px 0;padding:4px 6px}
+
+ .tabs{position:sticky;top:0;background:#fff;z-index:10;padding-top:4px} [hidden]{display:none!important}
+ .pagetabs{display:flex;gap:0;margin:0 0 10px;border:1px solid #0f6cbd;border-radius:6px;overflow:hidden}
+ .pagetabs button{flex:1 1 auto;white-space:nowrap;border:none;background:#fff;color:#0f6cbd;padding:6px 4px;font:inherit;font-weight:600;cursor:pointer}
+ .pagetabs button.on{background:#0f6cbd;color:#fff}
+ #page-model h2{font-size:13px;margin:12px 0 6px}
+ #page-model label{display:block;margin:8px 0 4px;font-weight:600}
+ #page-model input[type=text]{padding:6px 8px;border:1px solid #bbb;border-radius:4px}
+ #page-model .hint{margin:4px 0 8px;font-size:12px;color:#666}
+ #page-model .mbtn{width:100%;padding:7px;border:0;border-radius:4px;background-color:#171b4d;background-image:var(--cpw-action-band);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+ #page-model .mbtn:disabled{opacity:.55;cursor:default}
+ #page-model fieldset:disabled{opacity:1}
+ #model-save[data-state="saved"]{background-color:#171b4d;background-image:var(--cpw-action-band)}
+ #model-save-status{margin:8px 0 0;padding:6px 8px;border-radius:4px;font-size:12px;background:#f5f5f5}
+ #model-save-status[data-state="saved"]{color:#107c41}
+ #model-save-status[data-state="error"],#ms-status[data-error="true"]{color:#c50f1f}
+ #site-list{margin:0 0 10px;padding:0;list-style:none}
+ #site-list li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee}
+ .site-host{overflow-wrap:anywhere;font-size:12px}
+ #site-list button.remove{flex:none;padding:3px 8px;border:1px solid #ccc;border-radius:4px;background:#fff;color:#c50f1f;font-size:12px;cursor:pointer}
+ #ms-status{min-height:18px;margin:10px 0 0;font-size:12px;color:#107c41}
+.tabs select{width:100%;box-sizing:border-box;padding:5px 6px;font:inherit;border:1px solid #0f6cbd;border-radius:4px;background:#fff;color:#222;margin-bottom:6px}
+.tabs{border-bottom:none}.lk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:4px 0 8px}
+ .lk-card{display:flex;flex-direction:column;gap:3px;padding:4px;border:1px solid transparent;border-radius:8px;background:#fff;cursor:pointer;font:inherit;text-align:center}
+ .lk-card:hover{background:#f3f2f1}.lk-card.on{border-color:transparent;background:linear-gradient(#eef5fc,#eef5fc) padding-box,var(--cpw-action-band) border-box}
+.lk-sample{display:flex;align-items:center;gap:4px;height:48px;padding:0 6px;border-radius:6px;overflow:hidden}
+.lk-dot{display:inline-block;width:10px;height:10px;border-radius:50%}.lk-bub{font-size:10px;padding:1px 6px;white-space:nowrap}
+.lk-name{font-size:12px;color:#242424}
+#page-look h2{font-size:13px;margin:12px 0 6px}#page-look label{display:block;margin:8px 0 4px;font-weight:600}
+#page-look select{width:100%;padding:5px;box-sizing:border-box}#page-look .hint{margin:4px 0 8px;font-size:12px;color:#666}
+ .mbtn2{padding:5px 12px;border:1px solid #bbb;border-radius:4px;background:#fff;cursor:pointer;font:inherit}.mbtn2:hover{background:#f3f2f1}
+ button.primary-action{background-color:#171b4d;background-image:var(--cpw-action-band);border-color:transparent;color:#fff;font-weight:600}
+ .doclinks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.doclinks button{flex:1;padding:5px 7px;border:1px solid #bbb;border-radius:5px;background:#fff;color:#222;font:inherit;cursor:pointer}.doclinks button:hover{background:#f3f2f1}
+ /* 機能の検索とオン・オフ */
+ .fsearch{position:relative;margin:0 0 10px}
+ .fsearch input[type=search]{width:100%;box-sizing:border-box;padding:6px 9px;border:1px solid #bbb;border-radius:6px;font:inherit}
+ .fsearch input[type=search]:focus-visible{outline:2px solid #0f6cbd;outline-offset:1px}
+ #featResults{margin:6px 0 0;padding:0;list-style:none;border:1px solid #ddd;border-radius:6px;max-height:260px;overflow:auto}
+ #featResults:empty{display:none}
+ #featResults li{display:flex;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid #eee}
+ #featResults li:last-child{border-bottom:none}
+ #featResults .fr-main{flex:1;min-width:0}
+ #featResults .fr-name{font-weight:600}
+ #featResults .fr-desc{display:block;color:#666;font-size:11px;line-height:1.35}
+ #featResults .fr-off{color:#c50f1f;font-size:11px;margin-left:4px;font-weight:400}
+ #featResults button{flex:none;padding:4px 10px;border:1px solid #bbb;border-radius:4px;background:#fff;font:inherit;cursor:pointer}
+ #featResults button.primary-action{border-color:transparent}
+ #featResults button:disabled{opacity:.5;cursor:default}
+ #featStatus{min-height:0;margin:4px 0 0;font-size:12px}
+ #featStatus:empty{display:none}
+ #featStatus[data-kind="error"]{color:#c50f1f}
+ #featStatus[data-kind="ok"]{color:#107c41}
+ #page-features h2{font-size:13px;margin:12px 0 6px}
+ #page-features .ft-row{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-weight:400}
+ #page-features .ft-row.child{margin-left:22px}
+ #page-features .ft-row small{display:block;line-height:1.35}
+ #page-features .ft-dep{color:#c50f1f}
+</style></head>
+<body>
+ <h1>Copilot Chat Toolkit</h1>
+ <div class="build-name">Build: RailSplit_SendColor_280f6d6_20261215（manifest 3.31.5）</div>
+ <div class="fsearch" role="search">
+  <input type="search" id="featSearch" placeholder="機能を検索（例：スケジュール、ZIP、比較）" aria-label="機能を検索" aria-controls="featResults" autocomplete="off" spellcheck="false">
+  <ul id="featResults" aria-label="検索結果"></ul>
+  <p id="featStatus" role="status" aria-live="polite"></p>
+ </div>
+ <div class="pagetabs" id="pagetabs"><button type="button" data-page="toolkit">幅とキー操作</button><button type="button" data-page="model">モデル自動選択</button><button type="button" data-page="features">機能のオン・オフ</button><button type="button" data-page="help">ヘルプ</button></div>
+ <div id="page-toolkit">
+ <h2>幅とキー操作</h2>
+ <div class="tabs" id="tabs"><button type="button" data-view="common">共通</button><button type="button" data-view="excel">Excel</button><button type="button" data-view="word">Word</button><button type="button" data-view="powerpoint">PowerPoint</button><button type="button" data-view="chat">Copilot Chat</button></div>
+ <div class="scope" id="scopeBox" hidden>
+ <b>表示幅の設定元</b>
+  <label><input type="radio" name="scope" value="common"> 共通の設定を使う</label>
+  <label><input type="radio" name="scope" value="own"> <span id="ownLabel">選択中の製品</span>だけの設定を使う</label>
+ </div>
+ <div id="commonNote" class="row"><small>ここで変えた値は、「共通の設定を使う」にしている製品すべてに反映されます。</small></div>
+ <fieldset id="fields">
+  <label id="wideBox"><input type="checkbox" id="wide"> <span id="wideLabel">会話の表示幅を変える</span></label>
+  <div class="row" id="modeRow"><b>Copilot の広げ方</b>
+   <label><input type="radio" name="paneMode" value="off"> 広げない（Office の標準の幅）</label>
+   <label><input type="radio" name="paneMode" value="half"> 画面の右側に広げる（左にシートなどを残す）</label>
+   <label><input type="radio" name="paneMode" value="full"> 画面いっぱいに広げる（会話は中央に寄せる）</label></div>
+  <div class="row">中央の表示幅：<b id="pctv"></b>%<br>
+   <input type="range" id="widthPct" min="20" max="100" step="1"><br>
+   <small id="pctNote">50% なら左右の余白が 25% ずつになります。画面上で左右の端をドラッグしても変えられます。</small></div>
+<div class="row" id="drawerRow">チャット履歴の幅：<span id="dwv"></span>
+   <button class="b" id="resetDrawer">元に戻す</button></div>
+ </fieldset>
+ <section id="commonSections" hidden>
+ <hr>
+ <h2>入力の設定（すべての画面で共通）</h2>
+ <div class="row" id="toolsNote"><small>この項目はすべての画面で共通です。変えるときは「共通」のタブを開いてください。</small></div>
+ <fieldset id="toolsFields">
+  <div class="row"><h3 class="tool-heading">Enter キーの動き</h3>
+   <label><input type="radio" name="enterMode" value="newline"> Enter で改行、Ctrl+Enter で送信</label>
+   <label><input type="radio" name="enterMode" value="send"> Enter で送信、Shift+Enter で改行（Copilot の標準）</label></div>
+  
+ </fieldset>
+ <hr>
+ <h2>会話の右の列（書き出し）</h2>
+ <small>書き出しのオン・オフは、上の［機能のオン・オフ］タブにあります。Lite 版には目次・ミニマップ・移動ボタンはありません。</small>
+ </section>
+ <h3 class="tool-heading tool-heading-separated">ショートカット</h3>
+ <div class="keys">
+  <div><small><b>Alt+Shift+W</b>：Office の Copilot の広げる・元に戻すを切り替える</small></div>
+  <div><small><b>Alt+Shift+Y</b>：Copilot Chat のチャット履歴の一覧を隠す・出す</small></div>
+  <div><small><b>Alt+Shift+M</b>：優先モデルを今すぐ選ぶ</small></div>
+  <div><small><b>Alt+Shift+Q</b>：代替モデルを今すぐ選ぶ</small></div>
+  <div><small><b>Alt+Shift+F</b>：回答の見出しをすべてたたむ・開く（フォーカスのある回答 → 画面に見えている回答 → 最新の回答の順）</small></div>
+  <div><small><b>Alt+クリック</b>（見出しの左のボタン）：その回答の同じ階層の見出しをまとめてたたむ・開く</small></div>
+ </div>
+ <small>Alt+Shift の組み合わせは、<code>edge://extensions/shortcuts</code> で変えられます。</small>
+ <h3 class="tool-heading tool-heading-separated">回答の読みやすさ</h3>
+ <div><small>見出しの折りたたみ：見出し左のボタンを押す（ショートカットは上の一覧）</small></div>
+ <label><input type="checkbox" id="tSound"> 回答が終わったら、小さな音を鳴らす</label>
+  <label><input type="checkbox" id="tApprovalAlerts"> 承認待ちになったら、ブラウザー通知と専用音で知らせる</label>
+  <h3 class="tool-heading tool-heading-separated">ZIPツールのパスワード</h3>
+  <div><small>入力欄の上の「🗜 ZIPツール」で、パスワード付きの ZIP を構造アップロードするときも、選んで添付するときも共通で、上から順に試します。日付の書式は当日の日付（今日は <span id="zipToday"></span>）に読み替えます。<br>使える書式：<code>yyyymmdd</code>・<code>yymmdd</code>・<code>mmdd</code>・<code>yyyymm</code>・<code>ddmmyyyy</code>・<code>yyyy-mm-dd</code>・<code>yyyy</code> など（yyyy＝年4桁、yy＝年2桁、mm＝月、dd＝日。大文字でも可）。例：<code>Pass_yyyymmdd</code>、<code>abc_mmdd</code><br>※ <code>mm</code>・<code>dd</code> が単独のときは読み替えません。</small></div>
+ <div class="row zippw">
+  <input type="password" id="zipPw1" placeholder="パスワード 1" autocomplete="off" spellcheck="false">
+  <input type="password" id="zipPw2" placeholder="パスワード 2" autocomplete="off" spellcheck="false">
+  <input type="password" id="zipPw3" placeholder="パスワード 3" autocomplete="off" spellcheck="false">
+  <label><input type="checkbox" id="zipPwShow"> パスワードを表示する</label>
+   <button class="b primary-action" id="zipPwSave" type="button">保存</button> <button class="b" id="zipPwClear" type="button">すべて消す</button> <small id="zipPwStatus" style="color:#107c41"></small>
+  <div><small id="zipPwPreview"></small></div>
+  <label>1回に添付する上限 <input type="number" id="zipAttachMax" min="1" max="100" step="1" style="width:4.5em"> 個 <small>（Copilot Chat は 20 個までの前提。超えた分は送信後に続けて添付します）</small></label>
+  <div><small>保存先はこのブラウザーの中だけです（ほかの PC には同期しません）。解凍はブラウザーの中で行い、ZIP やパスワードを外部へ送りません。</small></div>
+ </div>
+ </div>
+ <div id="page-model" hidden>
+  <form id="ms-settings-form">
+   <fieldset id="ms-fields" disabled>
+    <h2>優先モデル</h2>
+    <label for="provider-name">サブメニュー名（先に選択）</label>
+    <input type="text" id="provider-name" autocomplete="off" spellcheck="false" placeholder="例：GPT、Claude">
+    <p class="hint">モデルがメニューの直下にある場合は空欄にします。</p>
+    <label for="model-name">モデル名（次に選択）</label>
+    <input type="text" id="model-name" required autocomplete="off" spellcheck="false">
+    <p class="hint">Copilot のメニューに表示されるモデル名</p>
+    <h2>優先モデルがない場合</h2>
+    <label for="fallback-provider-name">代替サブメニュー名（先に選択）</label>
+    <input type="text" id="fallback-provider-name" autocomplete="off" spellcheck="false" placeholder="例：GPT、Claude">
+    <label for="fallback-model-name">代替モデル名（次に選択・任意）</label>
+    <input type="text" id="fallback-model-name" autocomplete="off" spellcheck="false" placeholder="例：Opus 5.5">
+    <p class="hint">優先モデルが見つからないときは代替モデルを仮に選び、メニューを確認し始めてから3秒以内に優先モデルが見つかれば切り替えます。空欄なら代替しません。</p>
+    <button class="mbtn" id="model-save" type="submit">モデル設定を保存</button>
+    <p id="model-save-status" role="status" aria-live="polite">設定を読み込んでいます…</p>
+   </fieldset>
+  </form>
+  <hr>
+  <h2 id="sites-title">対象サイト</h2>
+  <p class="hint">登録したサイトでモデルを自動で選びます。「*.」で始めるとサブドメインも対象になります。Edge のトップ画面（新しいタブ）と SharePoint・OneDrive の Copilot は、モデルを選べないため対象外です。</p>
+  <ul id="site-list" aria-label="登録済みの対象サイト"></ul>
+  <form id="site-form">
+   <label for="site-input">サイトを追加</label>
+   <input type="text" id="site-input" autocomplete="off" spellcheck="false" placeholder="例：*.cloud.microsoft">
+   <button class="mbtn" id="site-add" type="submit">＋ 対象サイトを追加</button>
+  </form>
+  <p id="ms-status" role="status" aria-live="polite"></p>
+  <p class="hint">設定はこのブラウザーの中に保存されます。変更後は対象のページを再読み込みしてください。</p>
+ </div>
+  <div id="page-features" hidden>
+   <h2>機能のオン・オフ</h2>
+   <p><small>オフにした機能は画面から消え、送信・記録・予約実行などの処理も止まります。保存した内容（順番待ち・チェーン・予約など）は消えません。</small></p>
+   <div id="featToggles"></div>
+   <button class="b" id="featReset" type="button">初期値に戻す</button>
+   <p><small>初期値は、会話全体の応答時間の合計だけがオフで、ほかはすべてオンです。</small></p>
+  </div>
+  <div id="page-help" hidden>
+   <h2>ヘルプ</h2>
+   <p><small>知りたい内容に合わせて、概要・更新履歴・細かな仕様を選べます。</small></p>
+   <div class="doclinks" aria-label="ドキュメント"><button type="button" id="openOverview">概要を読む</button><button type="button" id="openChangelog">更新履歴を読む</button><button type="button" id="openSpec">機能・仕様を読む</button></div>
+   <hr>
+   <div id="trouble">
+    <details><summary>うまく動かないとき</summary>
+     <div class="row">ペインの CSS セレクター（空欄なら自動検出）<br>
+      <input type="text" id="customSelector" placeholder="例：#CopilotPane"></div>
+     <button class="b" id="diag">診断情報をテキストファイルに保存</button>
+     <textarea id="out" readonly></textarea>
+    </details>
+   </div>
+  </div>
+<script src="settings.js"></script>
+<script src="popup.js"></script>
+<script src="model-config.js"></script>
+<script src="model-popup.js"></script>
+<script src="popup-pages.js"></script>
+<script src="popup-sound.js"></script>
+<script src="zip-popup.js"></script>
+<script src="feature-flags.js"></script>
+<script src="popup-features.js"></script>
+</body></html>

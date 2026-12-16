@@ -1,0 +1,162 @@
+{
+  "manifest_version": 3,
+  "name": "Copilot Chat Toolkit Lite",
+  "version": "3.31.5",
+  "description": "Copilot Chat Toolkit の機能を絞った版。表示幅の調整・Enter改行・プロンプトの順番待ちとチェーン・書き出し・ZIP ツール・モデルの自動選択などを追加します。テーマ・予約実行・目次・ミニマップ・移動ボタン・会話全体の合計は含みません。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "downloads",
+    "unlimitedStorage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://*.officeapps.live.com/*",
+    "https://*.cloud.microsoft/*",
+    "https://*.office.com/*",
+    "https://*.office.net/*",
+    "https://*.officeppe.com/*",
+    "https://*.sharepoint.com/*",
+    "https://onedrive.live.com/*",
+    "https://*.live.com/*",
+    "https://*.microsoft365.com/*",
+    "https://*.microsoft.com/*",
+    "https://*.svc.ms/*",
+    "https://*.bing.com/*",
+    "https://m365.cloud.microsoft/*",
+    "https://*.office365.com/*",
+    "https://*.teams.microsoft.com/*",
+    "https://*.powerapps.com/*",
+    "https://*.powerautomate.com/*",
+    "https://*.resources.office.net/*",
+    "https://ntp.msn.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.officeapps.live.com/*",
+        "https://*.cloud.microsoft/*",
+        "https://*.office.com/*",
+        "https://*.office.net/*",
+        "https://*.officeppe.com/*",
+        "https://*.sharepoint.com/*",
+        "https://onedrive.live.com/*",
+        "https://*.live.com/*",
+        "https://*.microsoft365.com/*",
+        "https://*.microsoft.com/*",
+        "https://*.svc.ms/*",
+        "https://*.bing.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "feature-flags.js",
+        "page-guard.js",
+        "tool-catalog.js",
+        "zip-extract.js",
+        "prompt-queue.js",
+        "content.js",
+        "block-copy.js",
+        "heading-fold.js",
+        "small-sound.js",
+        "chat-page.js",
+        "conversation-tools.js",
+        "confirmation-logic.js",
+        "workflow-tools.js",
+        "scroll-shortcut-fix.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://m365.cloud.microsoft/*",
+        "https://*.officeapps.live.com/*",
+        "https://*.resources.office.net/*",
+        "https://*.cloud.microsoft/*",
+        "https://*.office.com/*",
+        "https://*.office365.com/*",
+        "https://*.microsoft365.com/*",
+        "https://*.teams.microsoft.com/*",
+        "https://*.powerapps.com/*",
+        "https://*.powerautomate.com/*",
+        "https://ntp.msn.com/*",
+        "https://*.bing.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://*.copilot.microsoft.com/*"
+      ],
+      "js": [
+        "model-config.js",
+        "model-selector.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "tool-catalog.json",
+        "README.md",
+        "CHANGELOG.md",
+        "SPECIFICATION.md",
+        "LITE.md"
+      ],
+      "matches": [
+        "https://*/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Copilot Chat Toolkit Lite",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-wide": {
+      "suggested_key": {
+        "default": "Alt+Shift+W"
+      },
+      "description": "全幅表示のオン・オフを切り替える"
+    },
+    "toggle-history": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y"
+      },
+      "description": "Copilot Chat のチャット履歴の一覧を隠す・出す"
+    },
+    "apply-primary-model": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "優先モデルを今すぐ適用する"
+    },
+    "apply-fallback-model": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "代替モデル(クイック・自動など)を今すぐ適用する"
+    }
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
+}

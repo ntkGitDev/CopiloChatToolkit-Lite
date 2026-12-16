@@ -1,0 +1,1694 @@
+{
+  "schemaVersion": 4,
+  "catalogVersion": "2026.11.27-confirmation-policy",
+  "updatedAt": "2026-11-27",
+  "retrieved": "2026-11-21",
+  "notes": [
+    "Microsoft Learn などの公開情報から整理した一覧です。実際に使えるかどうかは、テナント、ライセンス、管理者の承認、ポリシーで異なります。",
+    "テナントで使えるツールの正式な一覧は、Microsoft 365 管理センターの「ツール」ページ(ツール レジストリ)です。",
+    "Work IQ MCP では、更新系の操作(作成・更新・削除・アクション)は既定でブロックされ、管理者がテナントのポリシーで有効にします。",
+    "メール・予定表・SharePoint・Teams などアプリ別の MCP ツールは、後方互換のために維持されている位置づけで、新規には Work IQ MCP が推奨されています(Agent 365 のドキュメント)。",
+    "SharePoint の Copilot では、高度な作業が Copilot クレジットを消費します。使用量はプロンプトに /cost と入力して確認できます。",
+    "各項目の「未確認」ボタンで、自分の環境で使えたか・使えなかったかをメモできます(この端末にだけ保存)。",
+    "文例は、この拡張機能の作例です。Microsoft の公式文例ではありません(Planner の例は、公式ブログの例を日本語にしたものです)。"
+  ],
+  "sources": [
+    {
+      "title": "Agent 365 における MCP サーバーオプションを理解する(Microsoft Learn)",
+      "url": "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview",
+      "checkedDate": "2026-11-21"
+    },
+    {
+      "title": "Work IQ MCP tool reference(Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+      "checkedDate": "2026-11-21"
+    },
+    {
+      "title": "Work IQ MCPs - Interactive Demo(Microsoft)",
+      "url": "https://interactivedemo.microsoft.com/work-iq/mcp",
+      "checkedDate": "2026-11-21"
+    },
+    {
+      "title": "Copilot in SharePoint の使用を開始する(Microsoft Learn)",
+      "url": "https://learn.microsoft.com/ja-jp/SharePoint/copilot-in-sharepoint-get-started",
+      "checkedDate": "2026-11-21"
+    },
+    {
+      "title": "Manage tasks in Planner with the Planner Agent(Microsoft Community Hub)",
+      "url": "https://techcommunity.microsoft.com/blog/plannerblog/manage-tasks-in-planner-with-the-planner-agent/4528939",
+      "checkedDate": "2026-11-21"
+    },
+    {
+      "title": "Microsoft Copilot hub(Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/copilot/",
+      "checkedDate": "2026-11-21"
+    },
+    {
+      "title": "SharePoint list agent の解説(note・2026年4月の記事)",
+      "url": "https://note.com/kagen_shin/n/ne3be05e89c1a",
+      "checkedDate": "2026-11-21"
+    }
+  ],
+  "domains": [
+    {
+      "id": "mail",
+      "name": "メール(Outlook)",
+      "basis": "Agent 365 のドキュメント:メールの作成、送信、返信、更新、削除。",
+      "items": [
+        {
+          "id": "search",
+          "title": "メールの検索・要約",
+          "kind": "read",
+          "desc": "キーワードや期間でメールを探して要約します(自然言語での検索に対応)。",
+          "prompts": [
+            "{{相手や件名}} に関する {{期間}} のメールを探して、要点を3つにまとめて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "outlook",
+              "メール",
+              "email"
+            ],
+            "operationAliases": [
+              "search",
+              "メールの検索・要約",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "draft",
+          "title": "下書きの作成",
+          "kind": "write",
+          "desc": "メールの下書きを作成します。",
+          "prompts": [
+            "{{相手}} 宛てに、{{用件}} についてのメールの下書きを作成して。送信はしないで"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "outlook",
+              "メール",
+              "email"
+            ],
+            "operationAliases": [
+              "draft",
+              "下書きの作成",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "send",
+          "title": "送信・返信",
+          "kind": "write",
+          "desc": "メールの送信や返信を行います。",
+          "prompts": [
+            "{{件名}} のメールに、{{返信内容}} と返信して。送る前に内容を見せて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "send",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "outlook",
+              "メール",
+              "email"
+            ],
+            "operationAliases": [
+              "send",
+              "送信・返信",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "edit",
+          "title": "更新・削除",
+          "kind": "write",
+          "desc": "既存のメールの更新や削除を行います。",
+          "prompts": [
+            "{{条件}} に当てはまるメールを一覧にして。削除する前に確認して"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "outlook",
+              "メール",
+              "email"
+            ],
+            "operationAliases": [
+              "edit",
+              "更新・削除",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "予定表",
+      "basis": "Agent 365 のドキュメント:イベントの作成、取得、更新、キャンセル、招待管理、空き状況確認。",
+      "items": [
+        {
+          "id": "read",
+          "title": "予定の取得・空き状況の確認",
+          "kind": "read",
+          "desc": "予定を一覧にしたり、参加者の空き時間を確認したりします。",
+          "prompts": [
+            "{{期間}} の私の予定を一覧にして",
+            "{{参加者}} と {{期間}} で、{{所要時間}} の空いている時間を教えて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "予定表",
+              "カレンダー",
+              "calendar"
+            ],
+            "operationAliases": [
+              "read",
+              "予定の取得・空き状況の確認",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "create",
+          "title": "予定の作成・招待",
+          "kind": "write",
+          "desc": "予定を作成し、参加者を招待します。",
+          "prompts": [
+            "{{日時}} に「{{件名}}」の予定を作成して、{{参加者}} を招待して。作成する前に内容を確認させて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "予定表",
+              "カレンダー",
+              "calendar"
+            ],
+            "operationAliases": [
+              "create",
+              "予定の作成・招待",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "update",
+          "title": "予定の更新・キャンセル",
+          "kind": "write",
+          "desc": "予定の日時を変更したり、キャンセルしたりします。",
+          "prompts": [
+            "「{{件名}}」の予定を {{新しい日時}} に変更して。変更前に確認させて",
+            "「{{件名}}」の予定をキャンセルして。実行する前に確認して"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "予定表",
+              "カレンダー",
+              "calendar"
+            ],
+            "operationAliases": [
+              "update",
+              "予定の更新・キャンセル",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "name": "Teams",
+      "basis": "Agent 365 のドキュメント:チャット、チャットメッセージ、チーム、チャンネル、メンバー。",
+      "items": [
+        {
+          "id": "read",
+          "title": "チャット・チャンネルの参照",
+          "kind": "read",
+          "desc": "チャットやチャンネルの内容を読み、要約します。",
+          "prompts": [
+            "{{チャンネル名}} チャンネルの直近の議論を要約して"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "teams",
+              "チーム",
+              "チャット",
+              "チャンネル"
+            ],
+            "operationAliases": [
+              "read",
+              "チャット・チャンネルの参照",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "post",
+          "title": "メッセージの投稿",
+          "kind": "write",
+          "desc": "チャットやチャンネルにメッセージを投稿します。実行できるかは、テナントのポリシーや承認の設定によります。",
+          "prompts": [
+            "{{チャンネル名}} チャンネルに、次のメッセージを投稿して: {{本文}}。投稿する前に確認させて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "send",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "teams",
+              "チーム",
+              "チャット",
+              "チャンネル"
+            ],
+            "operationAliases": [
+              "post",
+              "メッセージの投稿",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true,
+            "headingPatterns": [
+              "このメッセージを送信することを確認してください:",
+              {
+                "source": "^Please confirm (?:that )?you want to send this message:?$",
+                "flags": "i"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sharepoint",
+      "name": "SharePoint・Microsoft Lists",
+      "basis": "Agent 365 のドキュメント:サイト、リスト、ドキュメントライブラリ、ファイル、フォルダ、共有。Copilot in SharePoint:ページ・ライブラリ・リストの作成と編集、ファイルの名前変更と共有、Office ファイルの作成、ルールや承認の作成。",
+      "items": [
+        {
+          "id": "find",
+          "title": "サイト・ファイル・フォルダの検索",
+          "kind": "read",
+          "desc": "サイト、ドキュメントライブラリ、ファイル、フォルダを探します。",
+          "prompts": [
+            "{{サイト名}} サイトで {{キーワード}} に関するファイルを探して、更新日の新しい順に一覧にして"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview",
+            "https://learn.microsoft.com/ja-jp/SharePoint/copilot-in-sharepoint-get-started",
+            "https://note.com/kagen_shin/n/ne3be05e89c1a"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "sharepoint",
+            "lists"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "sharepoint",
+              "シェアポイント",
+              "lists",
+              "リスト"
+            ],
+            "operationAliases": [
+              "find",
+              "サイト・ファイル・フォルダの検索",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "listread",
+          "title": "リスト項目の参照・絞り込み",
+          "kind": "read",
+          "desc": "リストの項目を取得し、条件で絞り込みます。",
+          "prompts": [
+            "{{リスト名}} リストで、{{条件}} に当てはまる項目を一覧にして"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview",
+            "https://learn.microsoft.com/ja-jp/SharePoint/copilot-in-sharepoint-get-started",
+            "https://note.com/kagen_shin/n/ne3be05e89c1a"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "sharepoint",
+            "lists"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "sharepoint",
+              "シェアポイント",
+              "lists",
+              "リスト"
+            ],
+            "operationAliases": [
+              "listread",
+              "リスト項目の参照・絞り込み",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "listwrite",
+          "title": "リストの作成・項目の追加と更新",
+          "kind": "write",
+          "desc": "リストの作成と編集を行います。リスト作成に特化したエージェントは、既存リストの取得・更新・削除の対象外とされています(2026年4月時点の解説記事)。",
+          "prompts": [
+            "{{リスト名}} リストに、次の項目を追加して: {{内容}}",
+            "{{リスト名}} リストの「{{列名}}」が {{条件}} の項目を、{{新しい値}} に更新して。更新する前に対象を一覧にして確認させて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview",
+            "https://learn.microsoft.com/ja-jp/SharePoint/copilot-in-sharepoint-get-started",
+            "https://note.com/kagen_shin/n/ne3be05e89c1a"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "sharepoint",
+            "lists"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "sharepoint",
+              "シェアポイント",
+              "lists",
+              "リスト"
+            ],
+            "operationAliases": [
+              "listwrite",
+              "リストの作成・項目の追加と更新",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "file",
+          "title": "ファイルの名前変更・共有",
+          "kind": "write",
+          "desc": "個々のファイルの名前を変更し、共有します。",
+          "prompts": [
+            "{{ファイル名}} の名前を {{新しい名前}} に変更して。変更する前に確認させて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview",
+            "https://learn.microsoft.com/ja-jp/SharePoint/copilot-in-sharepoint-get-started",
+            "https://note.com/kagen_shin/n/ne3be05e89c1a"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "sharepoint",
+            "lists"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "sharepoint",
+              "シェアポイント",
+              "lists",
+              "リスト"
+            ],
+            "operationAliases": [
+              "file",
+              "ファイルの名前変更・共有",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "create",
+          "title": "ページ・Office ファイルの作成",
+          "kind": "write",
+          "desc": "ページ、ライブラリ、リスト、HTML・Word・Excel・PowerPoint のファイルを作成します。",
+          "prompts": [
+            "{{サイト名}} サイトに、{{内容}} をまとめたページを作成して"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview",
+            "https://learn.microsoft.com/ja-jp/SharePoint/copilot-in-sharepoint-get-started",
+            "https://note.com/kagen_shin/n/ne3be05e89c1a"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "sharepoint",
+            "lists"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "sharepoint",
+              "シェアポイント",
+              "lists",
+              "リスト"
+            ],
+            "operationAliases": [
+              "create",
+              "ページ・office ファイルの作成",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "rule",
+          "title": "ルール・承認・ワークフロー",
+          "kind": "write",
+          "desc": "シンプルなルール、承認、決まった手順のワークフローを作成します。",
+          "prompts": [
+            "{{リスト名}} リストに、{{条件}} のとき {{承認者}} に承認を依頼するワークフローを作成して"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview",
+            "https://learn.microsoft.com/ja-jp/SharePoint/copilot-in-sharepoint-get-started",
+            "https://note.com/kagen_shin/n/ne3be05e89c1a"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "sharepoint",
+            "lists"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "sharepoint",
+              "シェアポイント",
+              "lists",
+              "リスト"
+            ],
+            "operationAliases": [
+              "rule",
+              "ルール・承認・ワークフロー",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "onedrive",
+      "name": "OneDrive",
+      "basis": "Agent 365 のドキュメント:サインインしたユーザーの OneDrive 内のファイルやフォルダを操作。",
+      "items": [
+        {
+          "id": "read",
+          "title": "ファイル・フォルダの検索",
+          "kind": "read",
+          "desc": "OneDrive のファイルやフォルダを探します。",
+          "prompts": [
+            "OneDrive で {{キーワード}} に関するファイルを探して、最近更新した順に一覧にして"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "onedrive"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "onedrive",
+              "ワンドライブ"
+            ],
+            "operationAliases": [
+              "read",
+              "ファイル・フォルダの検索",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "write",
+          "title": "ファイル・フォルダの操作",
+          "kind": "write",
+          "desc": "OneDrive のファイルやフォルダを操作します。",
+          "prompts": [
+            "OneDrive の {{フォルダ名}} フォルダを整理するための移動案を作って。実行する前に確認させて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "onedrive"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "onedrive",
+              "ワンドライブ"
+            ],
+            "operationAliases": [
+              "write",
+              "ファイル・フォルダの操作",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "word",
+      "name": "Word 文書",
+      "basis": "Agent 365 のドキュメント:Word 文書の作成・読み取り、コメントの処理。",
+      "items": [
+        {
+          "id": "read",
+          "title": "文書の読み取り・コメントの確認",
+          "kind": "read",
+          "desc": "Word 文書の内容やコメントを読みます。",
+          "prompts": [
+            "{{文書名}} のコメントを一覧にして、未対応のものを教えて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "word"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "word",
+              "文書"
+            ],
+            "operationAliases": [
+              "read",
+              "文書の読み取り・コメントの確認",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "write",
+          "title": "文書の作成・コメントの処理",
+          "kind": "write",
+          "desc": "Word 文書を作成し、コメントを処理します。",
+          "prompts": [
+            "{{内容}} をまとめた Word 文書を作成して"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "word"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "word",
+              "文書"
+            ],
+            "operationAliases": [
+              "write",
+              "文書の作成・コメントの処理",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "name": "ユーザー・組織",
+      "basis": "Agent 365 のドキュメント:プロフィール、マネージャー、直属の部下の取得、ユーザー検索。",
+      "items": [
+        {
+          "id": "read",
+          "title": "プロフィール・上長・部下の確認",
+          "kind": "read",
+          "desc": "ユーザーのプロフィールや、マネージャー、直属の部下を調べます。",
+          "prompts": [
+            "{{名前}} さんのプロフィールと、上長を教えて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "ユーザー",
+              "組織",
+              "people",
+              "プロフィール"
+            ],
+            "operationAliases": [
+              "read",
+              "プロフィール・上長・部下の確認",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "planner",
+      "name": "Planner",
+      "basis": "Planner Agent(公式ブログ):プランとタスクの作成や管理。Planner・Teams の会話・Outlook のメールを横断して緊急の作業を示す。例文は公式ブログの例を日本語にしたものです。",
+      "items": [
+        {
+          "id": "ask",
+          "title": "プランの状況確認",
+          "kind": "read",
+          "desc": "遅れている作業、ブロックされている作業、進捗を確認します。",
+          "prompts": [
+            "この計画で、リスクがある作業や期限切れの作業を表示して",
+            "ブロックされている作業や遅れている作業を表示して",
+            "この計画の進捗、ブロッカー、今後の期限を要約して"
+          ],
+          "sourceUrls": [
+            "https://techcommunity.microsoft.com/blog/plannerblog/manage-tasks-in-planner-with-the-planner-agent/4528939"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "planner",
+              "プランナー"
+            ],
+            "operationAliases": [
+              "ask",
+              "プランの状況確認",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "search",
+              "fetch",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "create",
+          "title": "プラン・タスクの作成",
+          "kind": "write",
+          "desc": "新しいプランやタスクを作成し、更新します。",
+          "prompts": [
+            "{{テーマ}} のプランを作成して。{{期限}} までのタスクを提案して"
+          ],
+          "sourceUrls": [
+            "https://techcommunity.microsoft.com/blog/plannerblog/manage-tasks-in-planner-with-the-planner-agent/4528939"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "planner",
+              "プランナー"
+            ],
+            "operationAliases": [
+              "create",
+              "プラン・タスクの作成",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "name": "横断検索(Copilot)",
+      "basis": "Agent 365 のドキュメント:Microsoft 365 のコンテンツから情報を検索して取得(より具体的なツールがないときの、全般向けのツール)。",
+      "items": [
+        {
+          "id": "ask",
+          "title": "メール・会議・ファイル・Teams を横断して聞く",
+          "kind": "read",
+          "desc": "仕事のデータを横断して、質問に答えます。",
+          "prompts": [
+            "{{プロジェクト名}} について、最近のメール、会議、Teams の議論から、決まったことと未決のことを整理して",
+            "明日の会議の準備に必要な情報をまとめて",
+            "私が担当している未完了のタスクを一覧にして"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/ja-jp/microsoft-agent-365/tooling-servers-overview"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat",
+            "excel",
+            "word",
+            "powerpoint",
+            "onenote",
+            "sharepoint",
+            "onedrive",
+            "lists"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "copilot",
+              "横断検索",
+              "search"
+            ],
+            "operationAliases": [
+              "ask",
+              "メール・会議・ファイル・teams を横断して聞く",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "search",
+              "fetch",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cowork",
+      "name": "Cowork(作業の委任)",
+      "basis": "Microsoft Copilot hub:資料の作成、会議の設定、ファイルの更新などを、機密性の高い操作は承認つきで任せられる。",
+      "items": [
+        {
+          "id": "delegate",
+          "title": "作業をまとめて任せる",
+          "kind": "write",
+          "desc": "資料の作成、会議のスケジュール、ファイルの更新などを任せます。機密性の高い操作には承認が求められます。",
+          "prompts": [
+            "{{資料の内容}} をまとめたスライドを作成して。作成する前にアウトラインを確認させて"
+          ],
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/copilot/"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "cowork"
+            ],
+            "operationAliases": [
+              "delegate",
+              "作業をまとめて任せる",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action",
+              "mutate"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "workiq",
+      "name": "Work IQ MCP の汎用ツール(開発者向けの参考)",
+      "basis": "Work IQ MCP tool reference と公式デモ:11 個の汎用ツール。リソースのパスとスキーマを実行時に発見して使います。文例はありません。",
+      "items": [
+        {
+          "id": "ask",
+          "title": "ask",
+          "kind": "read",
+          "desc": "自然言語で Microsoft 365 Copilot に尋ねます(メール、会議、ファイル、Teams、予定表、人)。",
+          "prompts": [],
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+            "https://interactivedemo.microsoft.com/work-iq/mcp"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "work iq",
+              "workiq",
+              "mcp"
+            ],
+            "operationAliases": [
+              "ask",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "search",
+              "fetch",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "discovery",
+          "title": "search_paths / list_agents / get_schema",
+          "kind": "read",
+          "desc": "使えるリソースのパス、エージェント、スキーマを発見します(発見系)。",
+          "prompts": [],
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+            "https://interactivedemo.microsoft.com/work-iq/mcp"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "work iq",
+              "workiq",
+              "mcp"
+            ],
+            "operationAliases": [
+              "discovery",
+              "search_paths / list_agents / get_schema",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "fetch",
+          "title": "fetch / fetch_blob",
+          "kind": "read",
+          "desc": "リソースのパスを指定して読み取ります。fetch_blob はバイナリ(Office ファイルなど)を取得し、既定の上限は 4 MB です。",
+          "prompts": [],
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+            "https://interactivedemo.microsoft.com/work-iq/mcp"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "work iq",
+              "workiq",
+              "mcp"
+            ],
+            "operationAliases": [
+              "fetch",
+              "fetch / fetch_blob",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "search",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "call",
+          "title": "call_function",
+          "kind": "read",
+          "desc": "接続された業務データソース(コネクタ)の読み取りに使います。",
+          "prompts": [],
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+            "https://interactivedemo.microsoft.com/work-iq/mcp"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "read",
+          "automation": {
+            "allowOnce": true,
+            "scope": "matched-card-only"
+          },
+          "recommendedAction": "catalog-once",
+          "confirmation": {
+            "toolAliases": [
+              "work iq",
+              "workiq",
+              "mcp"
+            ],
+            "operationAliases": [
+              "call",
+              "call_function",
+              "参照",
+              "取得",
+              "検索",
+              "要約",
+              "一覧",
+              "確認",
+              "読み取り",
+              "get",
+              "list",
+              "read",
+              "search",
+              "fetch",
+              "ask",
+              "view"
+            ],
+            "targetRequired": true
+          }
+        },
+        {
+          "id": "mutate",
+          "title": "create_entity / update_entity / delete_entity / do_action",
+          "kind": "write",
+          "desc": "作成・更新・削除・アクションです。既定でブロックされ、管理者がポリシーで有効にします。接続された業務データソースへの書き込みは do_action を使います。",
+          "prompts": [],
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+            "https://interactivedemo.microsoft.com/work-iq/mcp"
+          ],
+          "checkedDate": "2026-11-21",
+          "products": [
+            "chat"
+          ],
+          "operationClass": "write",
+          "automation": {
+            "allowOnce": false,
+            "scope": "manual-only"
+          },
+          "recommendedAction": "manual-confirm",
+          "confirmation": {
+            "toolAliases": [
+              "work iq",
+              "workiq",
+              "mcp"
+            ],
+            "operationAliases": [
+              "mutate",
+              "create_entity / update_entity / delete_entity / do_action",
+              "送信",
+              "返信",
+              "更新",
+              "削除",
+              "共有",
+              "作成",
+              "追加",
+              "投稿",
+              "招待",
+              "変更",
+              "キャンセル",
+              "処理",
+              "操作",
+              "create",
+              "update",
+              "delete",
+              "send",
+              "post",
+              "share",
+              "reply",
+              "action"
+            ],
+            "targetRequired": true
+          }
+        }
+      ]
+    }
+  ],
+  "confirmationPolicy": {
+    "schemaVersion": 1,
+    "principles": [
+      "自動続行は明示的に許可した参照操作だけ",
+      "実際の確認カードのツール・操作・対象が一意に一致した場合だけ今回限りで許可",
+      "送信・更新・削除・共有・権限変更は自動承認しない",
+      "識別不能・不一致・設定なし・新規取込は手動確認",
+      "キャンセルは成功ではなく、既定で実行終了"
+    ],
+    "defaultForMissing": "manual",
+    "neverAutoApprove": [
+      "send",
+      "update",
+      "delete",
+      "share",
+      "permission",
+      "create",
+      "post",
+      "reply",
+      "forward",
+      "move",
+      "rename"
+    ]
+  }
+}
