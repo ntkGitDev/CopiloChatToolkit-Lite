@@ -121,7 +121,7 @@ async function cpwDiagProbe(tabId) {
     target: { tabId, allFrames: true },
     func: () => {
       const mainLoaded = typeof window.__cpwDiag === "function";
-      const build = typeof window.CPW_BUILD_NAME === "string" ? window.CPW_BUILD_NAME : "Lite_FoldScope_3cb2134_20261216";
+      const build = typeof window.CPW_BUILD_NAME === "string" ? window.CPW_BUILD_NAME : "Lite_AutoApprFold_204f4f6_20261218";
       return {
         ...(mainLoaded ? window.__cpwDiag() : { href: String(location.href).slice(0, 240), title: String(document.title || "").slice(0, 80), note: "main content diagnostic not registered" }),
         build,
@@ -208,7 +208,7 @@ function cpwLightweightDiagnostic(payload) {
   frames = [...frames.filter(cpwRequiredFrame), ...frames.filter((f) => !cpwRequiredFrame(f))];
   const out = cpwCompactDiagnosticValue({ ...payload, frames, modelLog: (payload.modelLog || []).slice(-4) }, "root");
   const requiredCount = frames.filter(cpwRequiredFrame).length;
-  out.diagnosticMeta = { profile: "lightweight", build: "Lite_FoldScope_3cb2134_20261216", frameCount: sourceFrames.length, includedFrames: frames.length, omittedFrames: sourceFrames.length - frames.length, requiredFrames: requiredCount, requiredFramesOmitted: 0, maxChars: CPW_DIAG_MAX_CHARS };
+  out.diagnosticMeta = { profile: "lightweight", build: "Lite_AutoApprFold_204f4f6_20261218", frameCount: sourceFrames.length, includedFrames: frames.length, omittedFrames: sourceFrames.length - frames.length, requiredFrames: requiredCount, requiredFramesOmitted: 0, maxChars: CPW_DIAG_MAX_CHARS };
   let text = JSON.stringify(out, null, 1);
   if (text.length > CPW_DIAG_MAX_CHARS) {
     const signaled = frames.filter(cpwFrameHasSignal);

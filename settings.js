@@ -5,7 +5,7 @@ var CPW_PRODUCTS = ["excel", "word", "powerpoint", "onenote", "sharepoint", "cha
 var CPW_LABEL = { common: "共通", excel: "Excel", word: "Word", powerpoint: "PowerPoint", onenote: "OneNote", sharepoint: "SharePoint/OneDrive", chat: "Copilot Chat" };
 // 配布 ZIP と実際に読み込まれた content script を診断で照合するための識別子。
 // manifest version は既存利用者との互換のため 3.31.5 のまま維持する。
-var CPW_BUILD_NAME = "Lite_FoldScope_3cb2134_20261216";
+var CPW_BUILD_NAME = "Lite_AutoApprFold_204f4f6_20261218";
 try { globalThis.CPW_BUILD_NAME = CPW_BUILD_NAME; } catch (_) {}
 // paneMode: "full"＝画面いっぱい（会話は中央寄せ）、"half"＝画面の右側に panePct% の幅で表示
 var CPW_BASE = { wide: true, widthPct: 50, paneMode: "full", panePct: 50, enterNewline: true, ctrlEnterSend: true, drawerW: null };

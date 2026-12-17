@@ -83,6 +83,7 @@
     const r = res && res.result;
     say(r === "off" ? e.label + " はオフになっています。"
       : r === "busy" ? "ZIPツールが処理中です。終わってからもう一度試してください。"
+      : r === "unsupported" ? "SharePoint・OneDrive の Copilot にはモデルの選択がないため、" + e.label + " は使えません。Copilot Chat で開いてください。"
       : "このタブでは開けませんでした。Copilot の入力欄が表示されているタブで試してください（拡張機能を更新した直後は、タブの再読み込みが必要です）。", "error");
   }
   input.addEventListener("input", () => { say(""); renderResults(); });

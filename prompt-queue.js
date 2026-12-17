@@ -281,10 +281,21 @@
     const labelled = [...f.el.querySelectorAll("button,[role='button'],[role='listitem'],img")].filter((b) => shown(b) && !inUi(b) && ATT_RE.test(labelOf(b) + " " + (b.getAttribute("alt") || ""))).length;
     return labelled;
   }
+  // Copilot は添付ファイルの拡張子で形式を判断する。クリップボードの画像は「貼り付け画像 12:34:56」のような
+  // 拡張子のない名前で保存していたため、実行時に「この形式は対応していません」となっていた。
+  // ファイルにするときに、ファイル名に使えない文字を置き換え、画像の種類に合った拡張子を必ず付ける。
+  const IMG_EXT = { "image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg", "image/gif": "gif", "image/webp": "webp", "image/bmp": "bmp" };
+  function attachFileName(name, mime) {
+    let n = String(name || "image").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-").replace(/\s+/g, " ").trim() || "image";
+    const ext = IMG_EXT[String(mime || "").toLowerCase()] || "png";
+    if (!/\.(png|jpe?g|gif|webp|bmp)$/i.test(n)) n += "." + ext;
+    return n;
+  }
   function dataUrlToFile(d, name) {
     const m = /^data:([^;,]+)?(;base64)?,(.*)$/.exec(d || ""); if (!m) return null;
     const bin = atob(m[3]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-    return new File([u8], name || "image.png", { type: m[1] || "image/png" });
+    const mime = m[1] || "image/png";
+    return new File([u8], attachFileName(name, mime), { type: mime });
   }
   let lastAttachInfo = "";
   // 入力欄まわりの「添付された」しるし(画像・添付ボタン・ファイル名を含むラベル)
@@ -355,7 +366,7 @@
     for (const it of [...((e.clipboardData && e.clipboardData.items) || [])]) {
       if (it.kind === "file" && /^image\//.test(it.type)) {
         const f = it.getAsFile(); if (!f) continue;
-        const im = await fileToImg(f); if (im) { if (!f.name || /^image\.(png|jpe?g)$/i.test(f.name)) im.name = "貼り付け画像 " + stamp(); out.push(im); }
+        const im = await fileToImg(f); if (im) { if (!f.name || /^image\.(png|jpe?g)$/i.test(f.name)) im.name = attachFileName("貼り付け画像_" + stamp().replace(/:/g, ""), f.type); out.push(im); }
       }
     }
     return out;
@@ -759,6 +770,8 @@
     if (qEl) return "queue";
     return "";
   }
+  // SharePoint・OneDrive の Copilot にはモデルの選択がないため、2モデル・回答比較は出さない。
+  const compareUsable = () => feat("compare") && !isSpoCopilotPane();
   function applyForegroundState() {
     if (qEl) qEl.dataset.cpwSuspended = (chEl || externalForegrounds.size) ? "1" : "";
     if (chEl) chEl.dataset.cpwSuspended = externalForegrounds.size ? "1" : "";
@@ -824,7 +837,7 @@
         onclick: () => { if (chEl && chView.mode === "tools") { closeChains(); return; } openTools(); } });
       document.body.appendChild(toolEl);
     }
-    if (!feat("compare")) compareEl = drop(compareEl);
+    if (!compareUsable()) compareEl = drop(compareEl);
     else if (!compareEl || !compareEl.isConnected) {
       compareEl = h("button", { id: "cpw-comparepill", type: "button", text: "⚖ 2モデル・回答比較", title: "同じ質問の2モデル実行と、既存2回答の比較",
         onclick: () => window.dispatchEvent(new CustomEvent("cpw-open-workflows", { detail: { view: "compare" } })) });
@@ -1914,19 +1927,31 @@ JSON の形（この見本も有効な JSON です）:
     dlg.prepend(h("h3", { style: "margin:0 0 8px", text: "非表示にした項目を戻す" }), h("div", { text: "一覧へ戻したい項目を選んでください。" }));
     dlg.append(h("div", { style: "display:flex;justify-content:flex-end;gap:8px;margin-top:12px" }, h("button", { class: "cpw-b", type: "button", text: "キャンセル", onclick: close }), restore)); document.body.appendChild(dlg);
   }
+  // 確認カードの自動承認（共通設定）。表示領域を取らないよう、初期表示では折りたたみ、
+  // 見出しの行に現在の設定だけを出す。開くと3つの選択肢と注意書きが見える。
+  // 開閉の状態は、一覧の描き直しで閉じないよう、ページを開いている間だけ覚える。
+  let autoApprovalOpen = false;
   function globalAutoApprovalSettings() {
-    const root = h("fieldset", { style: "margin:7px 0 10px;padding:8px 10px;border:1px solid rgba(127,127,127,.35);border-radius:8px" });
-    root.append(h("legend", { style: "font-weight:700;padding:0 4px", text: "確認カードの自動承認（共通設定）【実験的機能】" }));
-    root.append(h("div", { class: "note", style: "margin:0 0 6px;color:#c50f1f", text: "実験的機能です。Copilot の画面の変化で、押すべきでないカードを押したり、押すべきカードを押さなかったりするおそれがあります。削除・上書き・送信などを頼むときは［オフ］にしてください。" }));
+    const root = h("details", { class: "cpw-autoappr", style: "margin:7px 0 10px;padding:6px 10px;border:1px solid rgba(127,127,127,.35);border-radius:8px" });
+    root.open = autoApprovalOpen;
+    root.addEventListener("toggle", () => { autoApprovalOpen = root.open; });
+    const current = h("span", { style: "font-weight:400;margin-left:6px" });
+    const paint = (v) => {
+      current.textContent = "現在：" + confirmationModeLabel(v);
+      current.style.color = v === "off" ? "" : "#c50f1f";
+    };
+    paint(confirmationAutoApproveMode);
+    root.append(h("summary", { style: "cursor:pointer;font-weight:700;list-style-position:inside" }, "確認カードの自動承認（共通設定）【実験的機能】", current));
+    root.append(h("div", { class: "note", style: "margin:6px 0;color:#c50f1f", text: "実験的機能です。Copilot の画面の変化で、押すべきでないカードを押したり、押すべきカードを押さなかったりするおそれがあります。削除・上書き・送信などを頼むときは［オフ］にしてください。" }));
     const rows = [
       ["off", "オフ", "確認カードを自動で押しません。"],
       ["body-match", "本文一致のときだけ", "カード本文が正規化後の直前のプロンプトに含まれるときだけ押します。正規化後3文字未満の本文は押しません。"],
       ["own-request", "自分の依頼で出たカードはすべて", "同じタブ・同じ会話で、直前のプロンプト送信後に出たカードを押します。Copilot が作った内容もそのまま送信されます。"]
     ];
-    const status = h("div", { class: "note", style: "margin-top:5px", text: "現在: " + confirmationModeLabel(confirmationAutoApproveMode) });
+    const status = h("div", { class: "note", style: "margin-top:5px", text: "" });
     for (const [value, title, desc] of rows) {
       const radio = h("input", { type: "radio", name: "cpw-confirmation-auto-mode", value }); radio.checked = confirmationAutoApproveMode === value;
-      radio.onchange = async () => { if (!radio.checked) return; confirmationAutoApproveMode = value; await qSet({ cpwConfirmationAutoApproveMode: value }); status.textContent = "保存しました: " + confirmationModeLabel(value); };
+      radio.onchange = async () => { if (!radio.checked) return; confirmationAutoApproveMode = value; await qSet({ cpwConfirmationAutoApproveMode: value }); paint(value); status.textContent = "保存しました: " + confirmationModeLabel(value); };
       root.append(h("label", { style: "display:block;margin:5px 0;cursor:pointer" }, radio, " ", h("b", { text: title }), h("span", { style: value === "own-request" ? "display:block;margin-left:22px;color:#c50f1f" : "display:block;margin-left:22px;opacity:.82", text: desc })));
     }
     root.append(status, h("div", { class: "note", text: "各項目の［未確認］メモは試した結果の記録だけで、自動承認の判定には使いません。既定は［オフ］です。" }));
@@ -2789,7 +2814,7 @@ JSON の形（この見本も有効な JSON です）:
       case "queue": if (!feat("queue")) return "off"; panelOpen = true; render({ focus: true }); return "ok";
       case "chain": if (!featChain()) return "off"; openChains(); return "ok";
       case "tool": return openTools() ? "ok" : "off";
-      case "compare": if (!feat("compare")) return "off"; window.dispatchEvent(new CustomEvent("cpw-open-workflows", { detail: { view: "compare" } })); return "ok";
+      case "compare": if (!feat("compare")) return "off"; if (isSpoCopilotPane()) return "unsupported"; window.dispatchEvent(new CustomEvent("cpw-open-workflows", { detail: { view: "compare" } })); return "ok";
       case "runlog": if (!feat("runlog")) return "off"; window.dispatchEvent(new CustomEvent("cpw-open-workflows", { detail: { view: "run" } })); return "ok";
       case "batch": if (!feat("batch")) return "off"; return openBatch("run") ? "ok" : "off";
       case "schedule": if (!feat("schedule")) return "off"; return openBatch("sched") ? "ok" : "off";
@@ -2813,7 +2838,7 @@ JSON の形（この見本も有効な JSON です）:
 
   // ---- 起動と診断 ----
   const startUp = () => { if (!document.body) return setTimeout(startUp, 300); if (active()) render(); try { if (globalThis.cpwToolCatalogReady) globalThis.cpwToolCatalogReady.then(() => { if (chEl && chView.mode === "tools") renderChains(); }); } catch (_) {} };
-  const capsuleMissing = () => [["queue", pillEl], ["tool", toolEl], ["compare", compareEl], ["zip", zipEl]].some(([id, el]) => feat(id) ? !(el && el.isConnected) : !!el);
+  const capsuleMissing = () => [["queue", pillEl], ["tool", toolEl], ["compare", compareEl], ["zip", zipEl]].some(([id, el]) => (id === "compare" ? compareUsable() : feat(id)) ? !(el && el.isConnected) : !!el);
   setInterval(() => { if (active() && capsuleMissing()) render(); }, 2000);
   startUp();
 
