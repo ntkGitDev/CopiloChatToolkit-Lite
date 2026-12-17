@@ -112,8 +112,7 @@
         "tool-catalog.json",
         "README.md",
         "CHANGELOG.md",
-        "SPECIFICATION.md",
-        "LITE.md"
+        "SPECIFICATION.md"
       ],
       "matches": [
         "https://*/*"
